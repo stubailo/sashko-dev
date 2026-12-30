@@ -1,0 +1,83 @@
+---
+import "../styles/global.css";
+import { SITE } from "../data/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  pathname?: string;
+}
+
+const {
+  title,
+  description = SITE.description,
+  image,
+  pathname = Astro.url.pathname,
+} = Astro.props;
+
+const canonicalUrl = new URL(pathname, SITE.siteUrl).toString();
+const ogImage = image ? new URL(image, SITE.siteUrl).toString() : undefined;
+const pageTitle = title === SITE.title ? title : `${title} | ${SITE.title}`;
+---
+
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#020617" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title={SITE.title}
+      href="/rss.xml"
+    />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+  </head>
+  <body
+    class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-sky-500/30 selection:text-sky-100"
+  >
+    <div class="w-full max-w-3xl mx-auto px-6 py-12 flex-1">
+      <main>
+        <slot />
+      </main>
+
+      <footer
+        class="mt-16 pt-8 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-4 text-sm text-slate-400"
+      >
+        <span>© {SITE.author} {new Date().getFullYear()}</span>
+        <div class="flex items-center gap-4">
+          <a
+            href={`https://github.com/${SITE.social.github}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-slate-100 transition-colors"
+          >
+            GitHub
+          </a>
+          <a
+            href={`https://linkedin.com/in/${SITE.social.linkedin}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hover:text-slate-100 transition-colors"
+          >
+            LinkedIn
+          </a>
+          <a href="/rss.xml" class="hover:text-slate-100 transition-colors">
+            RSS
+          </a>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

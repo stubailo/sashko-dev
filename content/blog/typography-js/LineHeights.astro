@@ -1,0 +1,60 @@
+---
+function scale(value: number) {
+  const baseFontSize = 18;
+  const baseLineHeight = 27;
+  const fontSizeRem = Math.pow(2, value);
+  const fontSizePx = fontSizeRem * baseFontSize;
+  let lines = Math.ceil((2 * fontSizePx) / baseLineHeight) / 2;
+  if (lines * baseLineHeight - fontSizePx < 2) {
+    lines += 0.5;
+  }
+  const lineHeightRem = (lines * baseLineHeight) / baseFontSize;
+  return {
+    fontSize: `${Number(fontSizeRem.toFixed(5))}rem`,
+    lineHeight: `${Number(lineHeightRem.toFixed(5))}rem`,
+  };
+}
+
+const scales = [-0.4, 0, 0.2, 0.4, 1, 1.5, 2];
+---
+
+<div class="overflow-x-auto my-6">
+  <table class="min-w-[700px] w-full text-left border-collapse">
+    <thead>
+      <tr class="border-b border-slate-700 text-slate-200">
+        <th class="py-2 pr-4 font-semibold">Scale</th>
+        <th class="py-2 pr-4 font-semibold">fontSize in px</th>
+        <th class="py-2 pr-4 font-semibold">lineHeight in px</th>
+        <th class="py-2 font-semibold">Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        scales.map((s) => {
+          const { fontSize, lineHeight } = scale(s);
+          return (
+            <tr class="border-b border-slate-800/80">
+              <td class="py-2 pr-4">
+                <code>scale({s})</code>
+              </td>
+              <td class="py-2 pr-4 font-mono text-sm text-slate-300">
+                {(parseFloat(fontSize) * 17).toFixed(2)}
+              </td>
+              <td class="py-2 pr-4 font-mono text-sm text-slate-300">
+                {(parseFloat(lineHeight) * 17).toFixed(2)}
+              </td>
+              <td class="py-2">
+                <div
+                  class="whitespace-nowrap bg-amber-400/20 text-amber-100 ring-1 ring-inset ring-amber-400/40 rounded-xs px-1.5"
+                  style={`height: ${lineHeight}; line-height: ${lineHeight}; font-size: ${fontSize};`}
+                >
+                  Hello, world
+                </div>
+              </td>
+            </tr>
+          );
+        })
+      }
+    </tbody>
+  </table>
+</div>
