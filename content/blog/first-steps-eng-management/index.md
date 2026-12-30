@@ -78,4 +78,4 @@ At Apollo, it took my boss constantly nudging me to realize that we needed more 
 
 Moving into engineering management was a scary but ultimately rewarding and enriching experience for me. If you’re considering moving into an EM role, or have just started, I hope some of these thoughts are helpful!
 
-If you’re thinking about moving from IC to management, please feel free to reach out to me in a [Twitter DM](https://twitter.com/stubailo) or via email at s.stubailo@gmail.com, and I’d love to answer your questions or provide additional thoughts. Thanks for reading!
+If you’re thinking about moving from IC to management, please feel free to reach out to me [on LinkedIn](https://linkedin.com/in/stubailo) or via email at s.stubailo@gmail.com, and I’d love to answer your questions or provide additional thoughts. Thanks for reading!

@@ -84,6 +84,6 @@ If you are linking to some repositories on GitHub, I’d suggest taking some tim
 
 It might be tempting to see a resume as a personal thing that’s embarrassing to share. But it's such an important document -- try to get someone to read it over first! At the very least, ask someone you trust to look for typos or other mistakes. If you know someone that has experience hiring for tech roles, ask them what they think.
 
-A well-put-together resume could really help you get that first interview. I hope this post was helpful! If you have any other questions or thoughts, please reach out to me at [@stubailo on Twitter](https://twitter.com/stubailo).
+A well-put-together resume could really help you get that first interview. I hope this post was helpful! If you have any other questions or thoughts, please reach out to me [on LinkedIn](https://linkedin.com/in/stubailo).
 
 _Thanks [@janhoogeveen](https://twitter.com/janhoogeveen) for providing feedback about this post!_

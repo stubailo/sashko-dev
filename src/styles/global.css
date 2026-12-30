@@ -47,3 +47,19 @@
 .prose :not(pre) > code::after {
   content: none;
 }
+
+.prose table:has(img) {
+  table-layout: fixed;
+  width: 100%;
+}
+
+.prose table:has(img) th,
+.prose table:has(img) td {
+  padding-inline: 0.5rem;
+}
+
+.prose table:has(img) td img {
+  width: 100%;
+  height: auto;
+  margin-block: 0;
+}
