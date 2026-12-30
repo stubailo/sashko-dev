@@ -1,25 +1,25 @@
 ---
-title: "Running a local AI model for coding and personal tasks on an M1 MacBook Air"
+title: "Running local AI models on a MacBook Air"
 date: "2026-12-30"
 description: "My journey getting local AI working well on a 16 GB M1 MacBook Air with Fermion Neutrino-2, Pi, and custom context optimization"
 imgUrl: "./fermion-tictactoe.png"
 published: true
 ---
 
-I've been curious about how far you can push a completely local AI agent on a regular laptop, and over the holidays I’ve finally had time to get things running. This is my journey getting local AI working well on an Apple M1 MacBook Air with 16 GB of RAM.
+I've been curious about how far you can push a completely local AI agent on a regular laptop, and over the holidays I’ve finally had time to get things running. This is my journey getting local AI running smoothly (although a little slowly) on an Apple M1 MacBook Air with 16 GB of RAM.
 
-After a week of testing different small models, inference servers, and agent harnesses across 75+ real sessions, I finally landed on a setup that's genuinely useful for day-to-day tasks:
+After a week of testing different small models, inference servers, and agent harnesses across 75+ real sessions, I finally landed on a setup that feels actually useful for day-to-day tasks:
 
-- Model: [**Fermion's Neutrino-2**](https://www.fermionresearch.com/), released just a week ago
+- Model: [**Fermion's Neutrino-2**](https://www.fermionresearch.com/research/neutrino-2/), released just a week ago
 - Harness: [**Pi**](https://github.com/earendil-works/pi) coding agent harness with a handful of packages and custom extensions to add useful tools while keeping the context window tiny and the KV cache hot
 
-Here's a walkthrough of what I tried, what didn't work, how the final setup works, and what it can actually do.
+This post is a walkthrough of what I tried, what didn't work, how the final setup works, and what it can actually do. Here's a screenshot of the final setup checking my email:
 
 ![Pi running Fermion Neutrino-2 locally to search Gmail via MCP and return package tracking details](./pi-neutrino-gmail.png)
 
 ## Local model options I tried
 
-This was the main limiting factor — only a small selection of models can run at all with 16 GB of unified memory. Since you also need headroom for macOS and apps, you realistically only have about 6 GB available for the model itself. I started with [LLM Configurator](https://llmconfigurator.com/en/analyzer) which gave me a few options to work with, and narrowed it down from there.
+Model selection was the main limiting factor — only a few good models can run at all with 16 GB of unified memory. Since you also need headroom for macOS and apps, you only have about 6 GB available for the model itself. I found [LLM Configurator](https://llmconfigurator.com/en/analyzer) which gave me a few options to work with, and narrowed it down from there.
 
 I tested four main models in real agent loops, and while they all worked pretty well for chat, the faster ones weren’t able to consistently generate valid tool calls. This caused lots of retries and context bloat, mostly eliminating the speed advantage and pushing me to slower but smarter models. I picked the winner based on a simple benchmark: “Build me a simple Tic-Tac-Toe game in a single HTML file, then deploy it to Cloudflare.”
 
